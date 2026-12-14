@@ -55,6 +55,7 @@
       --accent-orange: #FF4D00;
       --border-warm: #E8E0D5;
       --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
     }
 
     *, *::before, *::after {
@@ -94,48 +95,201 @@
     }
 
     /* ==========================================
-       LUXURIOUS TERMINAL CURTAIN PRELOADER
+       2.5s CINEMATIC BRAND & LOGO INTRO PRELOADER
        ========================================== */
     .luxury-preloader {
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background-color: #070404;
       color: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: clamp(1.5rem, 4vw, 3.5rem);
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.92s var(--ease-luxury), opacity 0.55s ease;
-      will-change: transform, opacity;
-    }
-
-    .luxury-preloader::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(85vw, 680px);
-      height: min(85vw, 680px);
-      transform: translate(-50%, -50%);
-      background: radial-gradient(
-        circle,
-        rgba(255, 77, 0, 0.22) 0%,
-        rgba(14, 59, 46, 0.14) 45%,
-        transparent 72%
-      );
-      filter: blur(28px);
-      pointer-events: none;
-    }
-
-    .luxury-preloader.is-complete {
-      transform: translate3d(0, -100%, 0);
-      pointer-events: none;
+      overflow: hidden;
+      pointer-events: auto;
     }
 
     .luxury-preloader.is-instant-hide {
+      display: none !important;
+    }
+
+    .luxury-preloader.is-complete {
+      pointer-events: none;
+    }
+
+    /* Top and Bottom Split Curtains */
+    .preloader-curtain {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50.5%;
+      background-color: #070404;
+      z-index: 1;
+      transition: transform 0.85s var(--ease-shutter);
+      will-change: transform;
+    }
+
+    .preloader-curtain-top {
+      top: 0;
+      border-bottom: 1px solid rgba(255, 77, 0, 0.24);
+    }
+
+    .preloader-curtain-bottom {
+      bottom: 0;
+      border-top: 1px solid rgba(255, 77, 0, 0.24);
+    }
+
+    .luxury-preloader.is-complete .preloader-curtain-top {
+      transform: translate3d(0, -102%, 0);
+    }
+
+    .luxury-preloader.is-complete .preloader-curtain-bottom {
+      transform: translate3d(0, 102%, 0);
+    }
+
+    /* Center Ambient Glow & Grid */
+    .preloader-ambient-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(85vw, 620px);
+      height: min(85vw, 620px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(255, 77, 0, 0.28) 0%,
+        rgba(14, 59, 46, 0.18) 45%,
+        transparent 72%
+      );
+      filter: blur(32px);
+      z-index: 2;
+      pointer-events: none;
+      animation: preloaderGlowPulse 2.5s var(--ease-luxury) forwards;
+    }
+
+    @keyframes preloaderGlowPulse {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.65); }
+      45% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .preloader-stage-content {
+      position: relative;
+      z-index: 10;
+      transition: opacity 0.35s ease, transform 0.55s var(--ease-luxury);
+    }
+
+    .luxury-preloader.is-complete .preloader-stage-content {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    /* Animated Logo Emblem */
+    .preloader-logo-shell {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 77, 0, 0.08));
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 36px rgba(255, 77, 0, 0.25);
+      opacity: 0;
+      transform: scale(0.72) rotate(-6deg);
+      animation: logoEntrance 0.9s var(--ease-luxury) 0.12s forwards;
+      overflow: hidden;
+    }
+
+    @keyframes logoEntrance {
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .preloader-logo-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .preloader-logo-ring rect {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawLogoFrame 1.35s var(--ease-luxury) 0.2s forwards;
+    }
+
+    @keyframes drawLogoFrame {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .preloader-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 26px;
       display: none;
+    }
+
+    .preloader-logo-img.has-logo {
+      display: block;
+    }
+
+    .preloader-logo-img.has-logo + .preloader-fallback-svg {
+      display: none;
+    }
+
+    /* Masked Letter-by-Letter Name Reveal */
+    .brand-name-reveal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.02em;
+      overflow: hidden;
+      padding: 0.15em 0;
+    }
+
+    .brand-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(115%) rotateX(-35deg);
+      animation: charRiseUp 0.72s var(--ease-luxury) forwards;
+      animation-delay: calc(0.32s + (var(--char-index) * 32ms));
+    }
+
+    .brand-char.is-space {
+      width: 0.36em;
+    }
+
+    @keyframes charRiseUp {
+      to {
+        opacity: 1;
+        transform: translateY(0%) rotateX(0deg);
+      }
+    }
+
+    .brand-tagline-reveal {
+      opacity: 0;
+      letter-spacing: 0.42em;
+      transform: translateY(10px);
+      animation: taglineSettle 0.8s var(--ease-luxury) 0.75s forwards;
+    }
+
+    @keyframes taglineSettle {
+      to {
+        opacity: 1;
+        letter-spacing: 0.26em;
+        transform: translateY(0);
+      }
     }
 
     .preloader-progress-track {
@@ -149,9 +303,8 @@
     .preloader-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #FF4D00 0%, #FF7A3D 100%);
-      box-shadow: 0 0 16px rgba(255, 77, 0, 0.75);
-      transition: width 0.12s linear;
+      background: linear-gradient(90deg, #0E3B2E 0%, #FF4D00 60%, #FF844B 100%);
+      box-shadow: 0 0 18px rgba(255, 77, 0, 0.85);
       will-change: width;
     }
 
@@ -360,7 +513,7 @@
 
     .hero-reveal {
       opacity: 0;
-      transform: translateY(24px) scale(0.985);
+      transform: translateY(28px) scale(0.97);
       transition: opacity 1.05s var(--ease-luxury), transform 1.05s var(--ease-luxury);
     }
 
@@ -560,6 +713,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       .luxury-preloader,
+      .preloader-curtain,
+      .preloader-logo-shell,
+      .brand-char,
+      .brand-tagline-reveal,
       .reveal-up,
       .hero-reveal,
       .parallax-layer,
@@ -576,45 +733,108 @@
 <body class="bg-cream text-ink selection:bg-ember selection:text-white is-loading">
 
   <!-- =====================================================================
-       LUXURIOUS TERMINAL CURTAIN PRELOADER
+       2.5s BRAND LOGO & NAME SPLIT-CURTAIN INTRO PRELOADER
        ===================================================================== -->
   <div
     id="luxury-preloader"
     class="luxury-preloader"
     role="status"
     aria-live="polite"
-    aria-label="Loading portfolio"
+    aria-label="Loading Oladipo Bright portfolio"
   >
-    <div class="relative z-10 flex items-center justify-between text-xs font-mono text-white/70">
-      <span>&gt; initializing bright.dev // lagos</span>
+    <!-- Split Shutters -->
+    <div class="preloader-curtain preloader-curtain-top" aria-hidden="true"></div>
+    <div class="preloader-curtain preloader-curtain-bottom" aria-hidden="true"></div>
+    <div class="preloader-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Top Telemetry Bar -->
+    <div class="preloader-stage-content flex items-center justify-between text-xs font-mono text-white/70">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-ember animate-pulse"></span>
+        <span>BRIGHT.DEV // LAGOS, NG</span>
+      </span>
       <button
         id="skip-preloader-btn"
         type="button"
-        class="text-[11px] uppercase tracking-[0.2em] text-white/60 hover:text-ember transition-colors"
+        class="text-[11px] uppercase tracking-[0.22em] text-white/60 hover:text-ember transition-colors"
       >
         Skip [Esc]
       </button>
     </div>
 
-    <div class="relative z-10 my-auto flex flex-col items-start sm:items-center text-left sm:text-center">
-      <p class="font-mono text-xs uppercase tracking-[0.28em] text-ember mb-3">
-        Oladipo Bright &mdash; Engineering Studio
-      </p>
-      <div
-        id="preloader-counter"
-        class="font-display font-extrabold text-6xl sm:text-8xl lg:text-9xl tracking-tight text-white leading-none tabular-nums"
-      >
-        00%
+    <!-- Center Custom Logo + Animated Name Choreography -->
+    <div class="preloader-stage-content my-auto flex flex-col items-center text-center px-2">
+      <!-- Logo Mark Frame (Supports custom 'bright-logo.jpg' + crisp geometric SVG monogram fallback) -->
+      <div class="preloader-logo-shell mb-7">
+        <svg class="preloader-logo-ring" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="109"
+            height="109"
+            rx="26.5"
+            stroke="#FF4D00"
+            stroke-width="2.5"
+          />
+        </svg>
+
+        <img
+          src="bright-logo.jpg"
+          alt="Oladipo Bright Monogram Logo"
+          class="preloader-logo-img"
+          onload="if (this.getAttribute('src')) this.classList.add('has-logo')"
+          onerror="this.classList.remove('has-logo')"
+        />
+
+        <!-- Built-in Geometric Ribbon 'B' Logo SVG -->
+        <svg
+          class="preloader-fallback-svg w-16 h-16"
+          viewBox="0 0 80 80"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M22 14H45L56 25L45 36H22V14Z" fill="#FF4D00" />
+          <path d="M45 14L56 25V36L45 36V14Z" fill="#0E3B2E" />
+          <path d="M22 36H48L60 48L48 64H22V36Z" fill="#0E3B2E" />
+          <path d="M22 36L42 36L22 54V36Z" fill="#FF4D00" />
+          <path d="M42 46H58L48 64H34L42 46Z" fill="#FF4D00" />
+          <circle cx="62" cy="18" r="4" fill="#FF4D00" />
+        </svg>
       </div>
-      <p id="preloader-status" class="font-mono text-xs text-white/65 mt-4">
-        Loading motion choreography &amp; live builds...
+
+      <!-- Masked Letter-by-Letter Name Reveal -->
+      <div
+        id="preloader-name-reveal"
+        class="brand-name-reveal font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white uppercase"
+        aria-label="OLADIPO BRIGHT"
+      >
+        <span class="brand-char" style="--char-index: 0;">O</span>
+        <span class="brand-char" style="--char-index: 1;">L</span>
+        <span class="brand-char" style="--char-index: 2;">A</span>
+        <span class="brand-char" style="--char-index: 3;">D</span>
+        <span class="brand-char" style="--char-index: 4;">I</span>
+        <span class="brand-char" style="--char-index: 5;">P</span>
+        <span class="brand-char" style="--char-index: 6;">O</span>
+        <span class="brand-char is-space" style="--char-index: 7;">&nbsp;</span>
+        <span class="brand-char text-ember" style="--char-index: 8;">B</span>
+        <span class="brand-char" style="--char-index: 9;">R</span>
+        <span class="brand-char" style="--char-index: 10;">I</span>
+        <span class="brand-char" style="--char-index: 11;">G</span>
+        <span class="brand-char" style="--char-index: 12;">H</span>
+        <span class="brand-char" style="--char-index: 13;">T</span>
+      </div>
+
+      <p class="brand-tagline-reveal font-mono text-[11px] sm:text-xs uppercase text-white/70 mt-3.5">
+        Software Engineer &bull; Web Architect
       </p>
     </div>
 
-    <div class="relative z-10 space-y-2.5 max-w-2xl w-full mx-auto">
-      <div class="flex items-center justify-between font-mono text-[11px] text-white/60">
-        <span>KAMUPUS &bull; ETOILE DINING &bull; PATHFINDER AI</span>
-        <span id="preloader-percent-label">0%</span>
+    <!-- Bottom 2.5s Progress Bar & Live Counter -->
+    <div class="preloader-stage-content space-y-2.5 max-w-xl w-full mx-auto">
+      <div class="flex items-center justify-between font-mono text-[11px] text-white/65">
+        <span id="preloader-status">Initializing studio motion...</span>
+        <span id="preloader-counter" class="text-ember font-semibold tabular-nums">00%</span>
       </div>
       <div class="preloader-progress-track">
         <div id="preloader-progress-bar" class="preloader-progress-bar"></div>
@@ -705,7 +925,6 @@
           <p class="font-mono text-xs sm:text-sm tracking-wide text-ember mb-1.5 drop-shadow-[0_0_10px_rgba(255,77,0,0.8)]">
             &gt; new build incoming<span class="terminal-cursor"></span>
           </p>
-          
         </div>
       </div>
     </div>
@@ -1525,11 +1744,10 @@
     }
 
     // =========================================================================
-    // 0. LUXURIOUS PRELOADER CURTAIN + HERO ENTRANCE TRIGGER
+    // 0. 2.5s BRAND LOGO & NAME SPLIT-CURTAIN INTRO PRELOADER
     // =========================================================================
     const preloaderEl = document.getElementById('luxury-preloader');
     const preloaderCounterEl = document.getElementById('preloader-counter');
-    const preloaderPercentLabel = document.getElementById('preloader-percent-label');
     const preloaderProgressBar = document.getElementById('preloader-progress-bar');
     const preloaderStatusEl = document.getElementById('preloader-status');
     const skipPreloaderBtn = document.getElementById('skip-preloader-btn');
@@ -1543,7 +1761,7 @@
       if (preloaderRafId) cancelAnimationFrame(preloaderRafId);
 
       try {
-        sessionStorage.setItem('bright_portfolio_seen_loader', '1');
+        sessionStorage.setItem('bright_portfolio_seen_loader_v2', '1');
       } catch (_) {}
 
       document.body.classList.remove('is-loading');
@@ -1560,18 +1778,17 @@
       }
 
       if (preloaderCounterEl) preloaderCounterEl.textContent = '100%';
-      if (preloaderPercentLabel) preloaderPercentLabel.textContent = '100%';
       if (preloaderProgressBar) preloaderProgressBar.style.width = '100%';
-      if (preloaderStatusEl) preloaderStatusEl.textContent = 'Ready. Launching portfolio...';
+      if (preloaderStatusEl) preloaderStatusEl.textContent = 'Entering portfolio...';
 
       requestAnimationFrame(() => {
         preloaderEl.classList.add('is-complete');
         setTimeout(() => {
           document.body.classList.add('hero-ready');
-        }, 160);
+        }, 180);
         setTimeout(() => {
           preloaderEl.classList.add('is-instant-hide');
-        }, 980);
+        }, 900);
       });
     }
 
@@ -1579,7 +1796,7 @@
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let alreadySeen = false;
       try {
-        alreadySeen = sessionStorage.getItem('bright_portfolio_seen_loader') === '1';
+        alreadySeen = sessionStorage.getItem('bright_portfolio_seen_loader_v2') === '1';
       } catch (_) {}
 
       if (reducedMotion || alreadySeen) {
@@ -1588,20 +1805,17 @@
       }
 
       const startTime = performance.now();
-      const duration = 1150;
+      const duration = 2500; // Exact 2.5 seconds
 
       function step(now) {
         if (preloaderFinished) return;
         const elapsed = now - startTime;
         const rawProgress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - rawProgress, 3);
+        const eased = 1 - Math.pow(1 - rawProgress, 2.4);
         const percent = Math.round(eased * 100);
 
         if (preloaderCounterEl) {
           preloaderCounterEl.textContent = `${String(percent).padStart(2, '0')}%`;
-        }
-        if (preloaderPercentLabel) {
-          preloaderPercentLabel.textContent = `${percent}%`;
         }
         if (preloaderProgressBar) {
           preloaderProgressBar.style.width = `${percent}%`;
@@ -1609,11 +1823,11 @@
 
         if (preloaderStatusEl) {
           if (percent < 35) {
-            preloaderStatusEl.textContent = 'Calibrating typography & dark poster layers...';
+            preloaderStatusEl.textContent = 'Loading Bright monogram & visual identity...';
           } else if (percent < 75) {
-            preloaderStatusEl.textContent = 'Mounting Kamupus showcase & live previews...';
+            preloaderStatusEl.textContent = 'Choreographing 3D hero poster & live builds...';
           } else {
-            preloaderStatusEl.textContent = 'Finalizing smooth motion choreography...';
+            preloaderStatusEl.textContent = 'Ready. Opening Oladipo Bright portfolio...';
           }
         }
 
@@ -1625,7 +1839,6 @@
       }
 
       preloaderRafId = requestAnimationFrame(step);
-      setTimeout(() => finishPreloader(false), 2600);
     }
 
     if (skipPreloaderBtn) {
@@ -1994,17 +2207,11 @@
         const details = detailsInput ? detailsInput.value.trim() : '';
 
         const rawMessage =
-          `Hi Bright, I have a new project brief:
-
-` +
-          `*Name:* ${name}
-` +
-          `*Contact:* ${contact}
-` +
-          `*Project Type:* ${projectType}
-` +
-          `*Goals & Timeline:
-${details}`;
+          `Hi Bright, I have a new project brief:\n\n` +
+          `*Name:* ${name}\n` +
+          `*Contact:* ${contact}\n` +
+          `*Project Type:* ${projectType}\n` +
+          `*Goals & Timeline:*\n${details}`;
 
         const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(rawMessage)}`;
 
