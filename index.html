@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oladipo Bright — Software Engineer & Web Developer in Nigeria</title>
+  <title>Oladipo Bright — Software Engineer &amp; Web Developer in Nigeria</title>
   <meta
     name="description"
     content="Portfolio of Oladipo Bright, Software Engineering student and web developer in Nigeria building fast, reliable websites and web applications that work in real life."
@@ -54,23 +54,31 @@
       --brand-green: #0E3B2E;
       --accent-orange: #FF4D00;
       --border-warm: #E8E0D5;
+      --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    html, body {
+    html {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       background-color: var(--bg-cream);
       color: var(--text-ink);
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-loading {
+      overflow: hidden;
     }
 
     h1, h2, h3, h4, .font-display {
@@ -83,6 +91,122 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 600;
+    }
+
+    /* ==========================================
+       LUXURIOUS TERMINAL CURTAIN PRELOADER
+       ========================================== */
+    .luxury-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background-color: #070404;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.92s var(--ease-luxury), opacity 0.55s ease;
+      will-change: transform, opacity;
+    }
+
+    .luxury-preloader::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(85vw, 680px);
+      height: min(85vw, 680px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(255, 77, 0, 0.22) 0%,
+        rgba(14, 59, 46, 0.14) 45%,
+        transparent 72%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .luxury-preloader.is-complete {
+      transform: translate3d(0, -100%, 0);
+      pointer-events: none;
+    }
+
+    .luxury-preloader.is-instant-hide {
+      display: none;
+    }
+
+    .preloader-progress-track {
+      width: 100%;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border-radius: 9999px;
+    }
+
+    .preloader-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FF4D00 0%, #FF7A3D 100%);
+      box-shadow: 0 0 16px rgba(255, 77, 0, 0.75);
+      transition: width 0.12s linear;
+      will-change: width;
+    }
+
+    /* ==========================================
+       TOP READING PROGRESS HAIRLINE
+       ========================================== */
+    .scroll-hairline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      z-index: 60;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #0E3B2E 0%, #FF4D00 100%);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* ==========================================
+       AMBIENT CURSOR HALO (FINE POINTER ONLY)
+       ========================================== */
+    .ambient-cursor-halo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 77, 0, 0.45);
+      background: radial-gradient(circle, rgba(255, 77, 0, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 55;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(1);
+      transition: width 0.28s var(--ease-luxury), height 0.28s var(--ease-luxury), border-color 0.28s ease, background-color 0.28s ease, opacity 0.35s ease;
+      will-change: transform, width, height;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .ambient-cursor-halo {
+        display: none;
+      }
+    }
+
+    .ambient-cursor-halo.is-active {
+      opacity: 1;
+    }
+
+    .ambient-cursor-halo.is-interactive {
+      width: 58px;
+      height: 58px;
+      border-color: rgba(255, 77, 0, 0.85);
+      background: radial-gradient(circle, rgba(255, 77, 0, 0.16) 0%, transparent 72%);
     }
 
     /* ==========================================
@@ -103,7 +227,7 @@
       position: absolute;
       inset: -4%;
       will-change: transform;
-      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.08s var(--ease-luxury);
       pointer-events: none;
     }
 
@@ -236,20 +360,18 @@
 
     .hero-reveal {
       opacity: 0;
-      transform: translateY(22px);
-      animation: heroTextReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 1.05s var(--ease-luxury), transform 1.05s var(--ease-luxury);
     }
 
-    .hero-reveal-delay-1 { animation-delay: 0.12s; }
-    .hero-reveal-delay-2 { animation-delay: 0.28s; }
-    .hero-reveal-delay-3 { animation-delay: 0.44s; }
-
-    @keyframes heroTextReveal {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    body.hero-ready .hero-reveal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
+
+    body.hero-ready .hero-reveal-delay-1 { transition-delay: 0.1s; }
+    body.hero-ready .hero-reveal-delay-2 { transition-delay: 0.24s; }
+    body.hero-ready .hero-reveal-delay-3 { transition-delay: 0.38s; }
 
     /* ==========================================
        STICKY NAVBAR BLUR & SHADOW
@@ -257,7 +379,7 @@
     .site-navbar {
       background-color: rgba(250, 246, 240, 0.85);
       border-bottom: 1px solid transparent;
-      transition: background-color 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .site-navbar.is-scrolled {
@@ -324,17 +446,17 @@
     .browser-project-card {
       background: #FFFFFF;
       border: 1px solid #E8E0D5;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      transition: transform 0.55s var(--ease-luxury), box-shadow 0.55s var(--ease-luxury), border-color 0.35s ease;
     }
 
     .browser-project-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 24px 48px -16px rgba(14, 59, 46, 0.16);
+      box-shadow: 0 26px 52px -16px rgba(14, 59, 46, 0.16);
       border-color: #D6CBB9;
     }
 
     .browser-landing-img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.75s var(--ease-luxury);
       will-change: transform;
     }
 
@@ -355,6 +477,8 @@
       background-color: #FFFFFF;
       overflow-x: hidden;
       overflow-y: hidden;
+      opacity: 1;
+      transition: opacity 0.32s var(--ease-luxury);
     }
 
     .portfolio-preview-overlay.hidden {
@@ -417,23 +541,92 @@
        ========================================== */
     .reveal-up {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
     }
 
     .reveal-up.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .magnetic-btn {
       display: inline-flex;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.26s var(--ease-luxury), background-color 0.25s ease, box-shadow 0.25s ease;
       will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .luxury-preloader,
+      .reveal-up,
+      .hero-reveal,
+      .parallax-layer,
+      .magnetic-btn,
+      .browser-project-card,
+      .browser-landing-img,
+      .ambient-cursor-halo {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body class="bg-cream text-ink selection:bg-ember selection:text-white">
+<body class="bg-cream text-ink selection:bg-ember selection:text-white is-loading">
+
+  <!-- =====================================================================
+       LUXURIOUS TERMINAL CURTAIN PRELOADER
+       ===================================================================== -->
+  <div
+    id="luxury-preloader"
+    class="luxury-preloader"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading portfolio"
+  >
+    <div class="relative z-10 flex items-center justify-between text-xs font-mono text-white/70">
+      <span>&gt; initializing bright.dev // lagos</span>
+      <button
+        id="skip-preloader-btn"
+        type="button"
+        class="text-[11px] uppercase tracking-[0.2em] text-white/60 hover:text-ember transition-colors"
+      >
+        Skip [Esc]
+      </button>
+    </div>
+
+    <div class="relative z-10 my-auto flex flex-col items-start sm:items-center text-left sm:text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.28em] text-ember mb-3">
+        Oladipo Bright &mdash; Engineering Studio
+      </p>
+      <div
+        id="preloader-counter"
+        class="font-display font-extrabold text-6xl sm:text-8xl lg:text-9xl tracking-tight text-white leading-none tabular-nums"
+      >
+        00%
+      </div>
+      <p id="preloader-status" class="font-mono text-xs text-white/65 mt-4">
+        Loading motion choreography &amp; live builds...
+      </p>
+    </div>
+
+    <div class="relative z-10 space-y-2.5 max-w-2xl w-full mx-auto">
+      <div class="flex items-center justify-between font-mono text-[11px] text-white/60">
+        <span>KAMUPUS &bull; ETOILE DINING &bull; PATHFINDER AI</span>
+        <span id="preloader-percent-label">0%</span>
+      </div>
+      <div class="preloader-progress-track">
+        <div id="preloader-progress-bar" class="preloader-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Reading Progress Hairline -->
+  <div id="scroll-hairline" class="scroll-hairline" aria-hidden="true"></div>
+
+  <!-- Desktop Ambient Cursor Halo -->
+  <div id="ambient-cursor-halo" class="ambient-cursor-halo" aria-hidden="true"></div>
 
   <!-- =====================================================================
        HERO SECTION — DARK CINEMATIC POSTER (3-LAYER PARALLAX)
@@ -512,7 +705,7 @@
           <p class="font-mono text-xs sm:text-sm tracking-wide text-ember mb-1.5 drop-shadow-[0_0_10px_rgba(255,77,0,0.8)]">
             &gt; new build incoming<span class="terminal-cursor"></span>
           </p>
-    
+          
         </div>
       </div>
     </div>
@@ -685,7 +878,7 @@
               type="button"
               data-preview-url="https://kamupus.com"
               data-preview-title="Kamupus"
-              class="open-portfolio-preview inline-flex items-center gap-2.5 bg-ember hover:bg-[#e54500] text-white font-display font-bold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full shadow-lg transition-transform active:scale-95"
+              class="open-portfolio-preview magnetic-btn items-center gap-2.5 bg-ember hover:bg-[#e54500] text-white font-display font-bold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full shadow-lg transition-transform active:scale-95"
             >
               <span>View Live</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -699,7 +892,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
 
           <!-- CARD B: ETOILE DINING -->
-          <article class="browser-project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
+          <article class="browser-project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up" style="--reveal-delay: 0ms;">
             <div
               role="button"
               tabindex="0"
@@ -753,12 +946,12 @@
           </article>
 
           <!-- CARD C: PATHFINDER AI SENSEI -->
-          <article class="browser-project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
+          <article class="browser-project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up" style="--reveal-delay: 110ms;">
             <div
               role="button"
               tabindex="0"
               aria-label="Preview Pathfinder AI Sensei live"
-              data-preview-url="https://stellular-khapse-54a376.netlify.app"
+              data-preview-url="https://stellular-khapse-.netlify.app"
               data-preview-title="Pathfinder AI Sensei"
               class="open-portfolio-preview cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
             >
@@ -777,7 +970,7 @@
               <!-- Real Landing Page Screenshot -->
               <div class="relative w-full aspect-[16/10] bg-ink overflow-hidden border-b border-borderwarm">
                 <img
-                  src="image.png"
+                  src="pathfinder-landing.jpg"
                   alt="Pathfinder AI Sensei real landing page preview"
                   loading="lazy"
                   class="browser-landing-img w-full h-full object-cover object-top"
@@ -796,7 +989,7 @@
 
               <button
                 type="button"
-                data-preview-url="https://stellular-khapse-54a376.netlify.app"
+                data-preview-url="https://stellular-khapse-.netlify.app"
                 data-preview-title="Pathfinder AI Sensei"
                 class="open-portfolio-preview inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shrink-0 transition-colors"
               >
@@ -823,7 +1016,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 hover:-translate-y-1 transition-all duration-300 reveal-up" style="--reveal-delay: 0ms;">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
                 <i data-lucide="globe" class="w-5 h-5"></i>
@@ -839,7 +1032,7 @@
             </div>
           </div>
 
-          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 hover:-translate-y-1 transition-all duration-300 reveal-up" style="--reveal-delay: 85ms;">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
                 <i data-lucide="layers" class="w-5 h-5"></i>
@@ -855,7 +1048,7 @@
             </div>
           </div>
 
-          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 hover:-translate-y-1 transition-all duration-300 reveal-up" style="--reveal-delay: 170ms;">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
                 <i data-lucide="layout" class="w-5 h-5"></i>
@@ -871,7 +1064,7 @@
             </div>
           </div>
 
-          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
+          <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 hover:-translate-y-1 transition-all duration-300 reveal-up" style="--reveal-delay: 255ms;">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
                 <i data-lucide="server" class="w-5 h-5"></i>
@@ -888,7 +1081,7 @@
           </div>
         </div>
 
-        <div class="mt-6 bg-cream border border-borderwarm rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal-up">
+        <div class="mt-6 bg-cream border border-borderwarm rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal-up" style="--reveal-delay: 120ms;">
           <div class="flex items-start gap-4">
             <div class="w-11 h-11 rounded-xl bg-forest text-white flex items-center justify-center shrink-0 mt-0.5">
               <i data-lucide="compass" class="w-5 h-5 text-ember"></i>
@@ -926,7 +1119,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-10">
-        <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up">
+        <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up" style="--reveal-delay: 0ms;">
           <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-5">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
           </div>
@@ -938,7 +1131,7 @@
           </p>
         </div>
 
-        <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up">
+        <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up" style="--reveal-delay: 95ms;">
           <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-5">
             <i data-lucide="smartphone" class="w-5 h-5"></i>
           </div>
@@ -950,7 +1143,7 @@
           </p>
         </div>
 
-        <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up">
+        <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up" style="--reveal-delay: 190ms;">
           <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-5">
             <i data-lucide="file-check" class="w-5 h-5"></i>
           </div>
@@ -963,7 +1156,7 @@
         </div>
       </div>
 
-      <div class="bg-white border border-borderwarm rounded-2xl p-7 sm:p-10 reveal-up">
+      <div class="bg-white border border-borderwarm rounded-2xl p-7 sm:p-10 reveal-up" style="--reveal-delay: 120ms;">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-4 max-w-3xl">
             <div class="flex items-center gap-2 text-ember">
@@ -1001,7 +1194,7 @@
           <div class="hidden lg:block absolute top-8 left-8 right-8 h-px bg-borderwarm" aria-hidden="true"></div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
+            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up" style="--reveal-delay: 0ms;">
               <div class="w-12 h-12 rounded-full bg-forest text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 01
               </div>
@@ -1011,7 +1204,7 @@
               </p>
             </div>
 
-            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
+            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up" style="--reveal-delay: 85ms;">
               <div class="w-12 h-12 rounded-full bg-forest text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 02
               </div>
@@ -1021,7 +1214,7 @@
               </p>
             </div>
 
-            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
+            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up" style="--reveal-delay: 170ms;">
               <div class="w-12 h-12 rounded-full bg-forest text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 03
               </div>
@@ -1031,7 +1224,7 @@
               </p>
             </div>
 
-            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
+            <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up" style="--reveal-delay: 255ms;">
               <div class="w-12 h-12 rounded-full bg-ember text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 04
               </div>
@@ -1072,7 +1265,7 @@
        8. CONTACT / FOOTER (BIG DEEP GREEN BLOCK)
        ===================================================================== -->
   <footer id="contact" class="px-4 sm:px-6 lg:px-8 pb-10">
-    <div class="max-w-6xl mx-auto bg-forest text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl">
+    <div class="max-w-6xl mx-auto bg-forest text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl reveal-up">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
 
         <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
@@ -1332,12 +1525,124 @@
     }
 
     // =========================================================================
-    // 1. 3-LAYER HERO PARALLAX
+    // 0. LUXURIOUS PRELOADER CURTAIN + HERO ENTRANCE TRIGGER
+    // =========================================================================
+    const preloaderEl = document.getElementById('luxury-preloader');
+    const preloaderCounterEl = document.getElementById('preloader-counter');
+    const preloaderPercentLabel = document.getElementById('preloader-percent-label');
+    const preloaderProgressBar = document.getElementById('preloader-progress-bar');
+    const preloaderStatusEl = document.getElementById('preloader-status');
+    const skipPreloaderBtn = document.getElementById('skip-preloader-btn');
+
+    let preloaderFinished = false;
+    let preloaderRafId = null;
+
+    function finishPreloader(instant = false) {
+      if (preloaderFinished) return;
+      preloaderFinished = true;
+      if (preloaderRafId) cancelAnimationFrame(preloaderRafId);
+
+      try {
+        sessionStorage.setItem('bright_portfolio_seen_loader', '1');
+      } catch (_) {}
+
+      document.body.classList.remove('is-loading');
+
+      if (!preloaderEl) {
+        document.body.classList.add('hero-ready');
+        return;
+      }
+
+      if (instant) {
+        preloaderEl.classList.add('is-instant-hide');
+        document.body.classList.add('hero-ready');
+        return;
+      }
+
+      if (preloaderCounterEl) preloaderCounterEl.textContent = '100%';
+      if (preloaderPercentLabel) preloaderPercentLabel.textContent = '100%';
+      if (preloaderProgressBar) preloaderProgressBar.style.width = '100%';
+      if (preloaderStatusEl) preloaderStatusEl.textContent = 'Ready. Launching portfolio...';
+
+      requestAnimationFrame(() => {
+        preloaderEl.classList.add('is-complete');
+        setTimeout(() => {
+          document.body.classList.add('hero-ready');
+        }, 160);
+        setTimeout(() => {
+          preloaderEl.classList.add('is-instant-hide');
+        }, 980);
+      });
+    }
+
+    function runPreloaderSequence() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let alreadySeen = false;
+      try {
+        alreadySeen = sessionStorage.getItem('bright_portfolio_seen_loader') === '1';
+      } catch (_) {}
+
+      if (reducedMotion || alreadySeen) {
+        finishPreloader(true);
+        return;
+      }
+
+      const startTime = performance.now();
+      const duration = 1150;
+
+      function step(now) {
+        if (preloaderFinished) return;
+        const elapsed = now - startTime;
+        const rawProgress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - rawProgress, 3);
+        const percent = Math.round(eased * 100);
+
+        if (preloaderCounterEl) {
+          preloaderCounterEl.textContent = `${String(percent).padStart(2, '0')}%`;
+        }
+        if (preloaderPercentLabel) {
+          preloaderPercentLabel.textContent = `${percent}%`;
+        }
+        if (preloaderProgressBar) {
+          preloaderProgressBar.style.width = `${percent}%`;
+        }
+
+        if (preloaderStatusEl) {
+          if (percent < 35) {
+            preloaderStatusEl.textContent = 'Calibrating typography & dark poster layers...';
+          } else if (percent < 75) {
+            preloaderStatusEl.textContent = 'Mounting Kamupus showcase & live previews...';
+          } else {
+            preloaderStatusEl.textContent = 'Finalizing smooth motion choreography...';
+          }
+        }
+
+        if (rawProgress < 1) {
+          preloaderRafId = requestAnimationFrame(step);
+        } else {
+          finishPreloader(false);
+        }
+      }
+
+      preloaderRafId = requestAnimationFrame(step);
+      setTimeout(() => finishPreloader(false), 2600);
+    }
+
+    if (skipPreloaderBtn) {
+      skipPreloaderBtn.addEventListener('click', () => finishPreloader(false));
+    }
+
+    runPreloaderSequence();
+
+    // =========================================================================
+    // 1. 3-LAYER HERO PARALLAX + TOP READING HAIRLINE + AMBIENT CURSOR
     // =========================================================================
     const heroSection = document.getElementById('hero-poster');
     const layer1 = document.getElementById('hero-layer-1');
     const layer2 = document.getElementById('hero-layer-2');
     const layer3 = document.getElementById('hero-layer-3');
+    const scrollHairline = document.getElementById('scroll-hairline');
+    const cursorHalo = document.getElementById('ambient-cursor-halo');
 
     const parallaxState = {
       targetX: 0,
@@ -1345,16 +1650,44 @@
       currentX: 0,
       currentY: 0,
       scrollY: 0,
+      cursorTargetX: -100,
+      cursorTargetY: -100,
+      cursorCurrentX: -100,
+      cursorCurrentY: -100,
+      cursorVisible: false,
     };
 
     function clamp(val, min, max) {
       return Math.min(Math.max(val, min), max);
     }
 
+    const supportsFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     window.addEventListener('mousemove', (e) => {
       parallaxState.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
       parallaxState.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      if (supportsFinePointer && cursorHalo) {
+        parallaxState.cursorTargetX = e.clientX;
+        parallaxState.cursorTargetY = e.clientY;
+        if (!parallaxState.cursorVisible) {
+          parallaxState.cursorVisible = true;
+          cursorHalo.classList.add('is-active');
+        }
+      }
     }, { passive: true });
+
+    if (supportsFinePointer && cursorHalo) {
+      document.addEventListener('mouseleave', () => {
+        parallaxState.cursorVisible = false;
+        cursorHalo.classList.remove('is-active');
+      });
+
+      document.querySelectorAll('a, button, [role="button"], .browser-project-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursorHalo.classList.add('is-interactive'));
+        el.addEventListener('mouseleave', () => cursorHalo.classList.remove('is-interactive'));
+      });
+    }
 
     let touchStartX = 0;
     let touchStartY = 0;
@@ -1388,11 +1721,20 @@
       }
     }, { passive: true });
 
+    function updateScrollHairline() {
+      if (!scrollHairline) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? clamp(window.scrollY / docHeight, 0, 1) : 0;
+      scrollHairline.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
     window.addEventListener('scroll', () => {
       parallaxState.scrollY = window.scrollY;
+      updateScrollHairline();
     }, { passive: true });
+    updateScrollHairline();
 
-    function animateParallax() {
+    function animateMotionFrame() {
       parallaxState.currentX += (parallaxState.targetX - parallaxState.currentX) * 0.08;
       parallaxState.currentY += (parallaxState.targetY - parallaxState.currentY) * 0.08;
 
@@ -1410,9 +1752,16 @@
         layer3.style.transform = `perspective(900px) translate3d(${(x * 28).toFixed(2)}px, ${(y * 16 + s * 0.44).toFixed(2)}px, 0) rotateY(${(x * 3.5).toFixed(2)}deg) rotateX(${(-y * 2.5).toFixed(2)}deg)`;
       }
 
-      requestAnimationFrame(animateParallax);
+      if (supportsFinePointer && cursorHalo && parallaxState.cursorVisible) {
+        parallaxState.cursorCurrentX += (parallaxState.cursorTargetX - parallaxState.cursorCurrentX) * 0.16;
+        parallaxState.cursorCurrentY += (parallaxState.cursorTargetY - parallaxState.cursorCurrentY) * 0.16;
+        const sizeOffset = cursorHalo.classList.contains('is-interactive') ? 29 : 17;
+        cursorHalo.style.transform = `translate3d(${(parallaxState.cursorCurrentX - sizeOffset).toFixed(1)}px, ${(parallaxState.cursorCurrentY - sizeOffset).toFixed(1)}px, 0)`;
+      }
+
+      requestAnimationFrame(animateMotionFrame);
     }
-    requestAnimationFrame(animateParallax);
+    requestAnimationFrame(animateMotionFrame);
 
     // =========================================================================
     // 2. STICKY NAVBAR, SCROLL REVEAL & MAGNETIC BUTTONS
@@ -1436,7 +1785,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
     );
     revealElements.forEach((el) => revealObserver.observe(el));
 
@@ -1445,7 +1794,7 @@
         const rect = btn.getBoundingClientRect();
         const relX = e.clientX - rect.left - rect.width / 2;
         const relY = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${(relX * 0.22).toFixed(1)}px, ${(relY * 0.22).toFixed(1)}px)`;
+        btn.style.transform = `translate(${(relX * 0.24).toFixed(1)}px, ${(relY * 0.24).toFixed(1)}px)`;
       });
       btn.addEventListener('mouseleave', () => {
         btn.style.transform = 'translate(0px, 0px)';
@@ -1612,8 +1961,12 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && previewModal && !previewModal.classList.contains('hidden')) {
-        closePortfolioPreview();
+      if (e.key === 'Escape') {
+        if (previewModal && !previewModal.classList.contains('hidden')) {
+          closePortfolioPreview();
+        } else if (!preloaderFinished) {
+          finishPreloader(false);
+        }
       }
     });
 
@@ -1641,11 +1994,17 @@
         const details = detailsInput ? detailsInput.value.trim() : '';
 
         const rawMessage =
-          `Hi Bright, I have a new project brief:\n\n` +
-          `*Name:* ${name}\n` +
-          `*Contact:* ${contact}\n` +
-          `*Project Type:* ${projectType}\n` +
-          `*Goals & Timeline:*\n${details}`;
+          `Hi Bright, I have a new project brief:
+
+` +
+          `*Name:* ${name}
+` +
+          `*Contact:* ${contact}
+` +
+          `*Project Type:* ${projectType}
+` +
+          `*Goals & Timeline:
+${details}`;
 
         const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(rawMessage)}`;
 
