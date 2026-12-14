@@ -60,11 +60,16 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: var(--bg-cream);
       color: var(--text-ink);
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -102,7 +107,6 @@
       pointer-events: none;
     }
 
-    /* Layer 1: Deep Red-Orange Glow + Giant PORTFOLIO Text */
     .hero-glow-core {
       position: absolute;
       left: 50%;
@@ -132,7 +136,6 @@
       text-shadow: 0 12px 50px rgba(255, 77, 0, 0.28);
     }
 
-    /* Layer 2: Film Grain + Vignette + Atmospheric Rim */
     .hero-grain {
       position: absolute;
       inset: -10%;
@@ -166,7 +169,6 @@
       filter: blur(22px);
     }
 
-    /* Layer 3: Silhouette + Back Code + "bright" */
     .silhouette-stage {
       position: relative;
       width: clamp(275px, 42vw, 450px);
@@ -177,13 +179,11 @@
       filter: drop-shadow(0 0 28px rgba(255, 77, 0, 0.34));
     }
 
-    /* User Custom Photo Placement (when src is added in HTML) */
     #hero-portrait-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       object-position: bottom center;
-      /* Gives your photo a high-contrast dark silhouette look with warm rim tone */
       filter: contrast(1.38) brightness(0.24) saturate(0.25) drop-shadow(0 -2px 14px rgba(255, 77, 0, 0.55));
       -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
       mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
@@ -234,24 +234,15 @@
       }
     }
 
-    /* Hero Text Reveal */
     .hero-reveal {
       opacity: 0;
       transform: translateY(22px);
       animation: heroTextReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .hero-reveal-delay-1 {
-      animation-delay: 0.12s;
-    }
-
-    .hero-reveal-delay-2 {
-      animation-delay: 0.28s;
-    }
-
-    .hero-reveal-delay-3 {
-      animation-delay: 0.44s;
-    }
+    .hero-reveal-delay-1 { animation-delay: 0.12s; }
+    .hero-reveal-delay-2 { animation-delay: 0.28s; }
+    .hero-reveal-delay-3 { animation-delay: 0.44s; }
 
     @keyframes heroTextReveal {
       to {
@@ -291,7 +282,7 @@
       flex-shrink: 0;
       align-items: center;
       min-width: 100%;
-      animation: marqueeScroll 26s linear infinite;
+      animation: marqueeScroll 24s linear infinite;
     }
 
     .marquee-wrapper:hover .marquee-track {
@@ -299,48 +290,130 @@
     }
 
     @keyframes marqueeScroll {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-100%);
-      }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
     /* ==========================================
-       BENTO PROJECT CARDS (HOVER LIFT + ZOOM)
+       KAMUPUS FULL BACKGROUND VIDEO & BROWSER CARDS
        ========================================== */
-    .project-card {
+    .kamupus-hero-video-section {
+      position: relative;
+      width: 100%;
+      min-height: 76svh;
+      background-color: #070A09;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .kamupus-hero-video-section {
+        min-height: 85vh;
+      }
+    }
+
+    .kamupus-hero-video-section video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .browser-project-card {
       background: #FFFFFF;
       border: 1px solid #E8E0D5;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
 
-    .project-card:hover {
+    .browser-project-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 24px 48px -16px rgba(14, 59, 46, 0.14);
+      box-shadow: 0 24px 48px -16px rgba(14, 59, 46, 0.16);
       border-color: #D6CBB9;
     }
 
-    .project-shot-inner {
+    .browser-landing-img {
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    .project-card:hover .project-shot-inner {
+    .browser-project-card:hover .browser-landing-img {
       transform: scale(1.05);
     }
 
-    .project-arrow {
-      transition: transform 0.25s ease, color 0.25s ease;
+    /* ==========================================
+       FULL-SCREEN IN-PORTFOLIO PREVIEW MODAL
+       ========================================== */
+    .portfolio-preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+      overflow-y: hidden;
     }
 
-    .project-card:hover .project-arrow {
-      transform: translateX(5px);
-      color: #FF4D00;
+    .portfolio-preview-overlay.hidden {
+      display: none;
+    }
+
+    .portfolio-preview-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      height: 60px;
+      background-color: #FAF6F0;
+      border-bottom: 1px solid #E8E0D5;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .portfolio-preview-iframe-wrap {
+      position: relative;
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .portfolio-preview-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .portfolio-preview-overlay {
+        background-color: #161616;
+        overflow-y: auto;
+      }
+
+      .portfolio-preview-iframe-wrap {
+        height: auto;
+        min-height: 85vh;
+        padding: 16px 24px 24px;
+        background-color: #161616;
+      }
+
+      .portfolio-preview-iframe {
+        position: static;
+        width: 100%;
+        height: 85vh;
+        border-radius: 12px;
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+      }
     }
 
     /* ==========================================
-       SCROLL REVEAL (FADE UP)
+       SCROLL REVEAL & MAGNETIC BUTTON
        ========================================== */
     .reveal-up {
       opacity: 0;
@@ -353,9 +426,6 @@
       transform: translateY(0);
     }
 
-    /* ==========================================
-       MAGNETIC BUTTON
-       ========================================== */
     .magnetic-btn {
       display: inline-flex;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
@@ -389,17 +459,7 @@
     <div id="hero-layer-3" class="parallax-layer flex flex-col items-center justify-end pb-14 sm:pb-16 px-4">
       <div class="relative flex flex-col items-center justify-end w-full max-w-2xl">
 
-        <!-- Silhouette / Back-Facing Developer Portrait -->
         <div class="silhouette-stage hero-reveal hero-reveal-delay-1">
-          <!--
-            ======================================================================
-            ADD YOUR PHOTO HERE IN CODE:
-            1. Put your back-facing photo in your project folder (e.g., bright-back.png)
-            2. Set src="./bright-back.png" below.
-            It will automatically replace the placeholder silhouette, center cleanly,
-            and match the dark high-contrast rim-lit silhouette style.
-            ======================================================================
-          -->
           <img
             id="hero-portrait-img"
             src="IMG_2282.PNG"
@@ -408,7 +468,6 @@
             onerror="this.classList.remove('has-photo')"
           />
 
-          <!-- Clean Back-Facing Male Silhouette in Crewneck T-Shirt (Fallback until src is set) -->
           <svg
             id="default-silhouette-svg"
             viewBox="0 0 420 520"
@@ -429,45 +488,17 @@
                 <stop offset="100%" stop-color="#030202" />
               </linearGradient>
             </defs>
-
-            <!-- Subtle Red-Orange Rim Outline -->
             <path
               d="M210 36C174 36 151 61 151 96C151 118 158 136 168 149C172 155 174 164 171 172C151 182 108 193 84 212C63 229 53 263 45 316L24 468H105L114 338L118 520H302L306 338L315 468H396L375 316C367 263 357 229 336 212C312 193 269 182 249 172C246 164 248 155 252 149C262 136 269 118 269 96C269 61 246 36 210 36Z"
               stroke="url(#rimLight)"
               stroke-width="3.5"
             />
-
-            <!-- Solid Pitch-Black Back Silhouette (Head, Neck, Broad Shoulders, T-Shirt Torso & Sleeves) -->
             <path
               d="M210 38C175 38 153 62 153 96C153 117 160 135 170 148C174 154 175 164 172 173C152 183 109 194 86 213C65 230 55 264 47 316L26 468H104L113 336L117 520H303L307 336L316 468H394L373 316C365 264 355 230 334 213C311 194 268 183 248 173C245 164 246 154 250 148C260 135 267 117 267 96C267 62 245 38 210 38Z"
               fill="url(#bodyFill)"
             />
-
-            <!-- Subtle T-Shirt Collar Seam & Shoulder Contours -->
-            <path
-              d="M173 174C185 184 235 184 247 174"
-              stroke="#FF4D00"
-              stroke-opacity="0.22"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
-            <path
-              d="M111 206C116 244 116 286 113 336"
-              stroke="#FF4D00"
-              stroke-opacity="0.14"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
-            <path
-              d="M309 206C304 244 304 286 307 336"
-              stroke="#FF4D00"
-              stroke-opacity="0.14"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
           </svg>
 
-          <!-- Glowing Orange-Red Monospace Code Across His Back -->
           <div class="back-code-overlay" aria-label="Code on back">
             <div>const bright = builder();</div>
             <div>while (true) &#123;</div>
@@ -477,17 +508,15 @@
           </div>
         </div>
 
-        <!-- Terminal Prompt + Large Bold Lowercase "bright" -->
         <div class="relative z-20 -mt-10 sm:-mt-14 text-center hero-reveal hero-reveal-delay-2">
           <p class="font-mono text-xs sm:text-sm tracking-wide text-ember mb-1.5 drop-shadow-[0_0_10px_rgba(255,77,0,0.8)]">
             &gt; new build incoming<span class="terminal-cursor"></span>
           </p>
-          
+    
         </div>
       </div>
     </div>
 
-    <!-- Bottom Credit Line ("OLADIPO BRIGHT") -->
     <div class="relative z-30 mt-auto pb-5 text-center hero-reveal hero-reveal-delay-3">
       <a
         href="#work"
@@ -506,12 +535,10 @@
        ===================================================================== -->
   <nav id="site-navbar" class="site-navbar sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Logo Left -->
       <a href="#hero-poster" class="font-display font-extrabold text-2xl tracking-tight text-ink">
         Bright<span class="text-ember">.</span>
       </a>
 
-      <!-- Center Navigation Links -->
       <div class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
         <a href="#work" class="hover:text-ink transition-colors">Work</a>
         <a href="#services" class="hover:text-ink transition-colors">Services</a>
@@ -519,7 +546,6 @@
         <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
       </div>
 
-      <!-- Right Availability + CTA -->
       <div class="flex items-center gap-3 sm:gap-5">
         <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-ink bg-white px-3 py-1.5 rounded-full border border-borderwarm">
           <span class="relative flex h-2 w-2">
@@ -539,7 +565,6 @@
       </div>
     </div>
 
-    <!-- Mobile Quick Links Bar -->
     <div class="flex md:hidden items-center justify-center gap-6 py-2 border-t border-borderwarm/70 text-xs font-medium text-muted bg-cream/95">
       <a href="#work" class="hover:text-ink">Work</a>
       <a href="#services" class="hover:text-ink">Services</a>
@@ -551,30 +576,34 @@
   <!-- =====================================================================
        2. TRUST BAR MARQUEE
        ===================================================================== -->
-  <div class="bg-forest text-white py-3.5 border-y border-forest-dark select-none" aria-label="Featured projects and capabilities">
+  <div class="bg-forest text-white py-3.5 border-y border-forest-dark select-none" aria-label="Featured projects">
     <div class="marquee-wrapper">
       <div class="marquee-track">
         <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">KAMUPUS</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
-        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">PATHFINDER AI</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">ETOILE DINING</span>
+        <span class="text-ember font-bold mx-2">&bull;</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">PATHFINDER AI SENSEI</span>
+        <span class="text-ember font-bold mx-2">&bull;</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">KAMUPUS</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
         <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">ETOILE DINING</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
-        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">WEB APPS</span>
-        <span class="text-ember font-bold mx-2">&bull;</span>
-        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">BUSINESS WEBSITES</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">PATHFINDER AI SENSEI</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
       </div>
       <div class="marquee-track" aria-hidden="true">
         <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">KAMUPUS</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
-        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">PATHFINDER AI</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">ETOILE DINING</span>
+        <span class="text-ember font-bold mx-2">&bull;</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">PATHFINDER AI SENSEI</span>
+        <span class="text-ember font-bold mx-2">&bull;</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">KAMUPUS</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
         <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">ETOILE DINING</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
-        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">WEB APPS</span>
-        <span class="text-ember font-bold mx-2">&bull;</span>
-        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">BUSINESS WEBSITES</span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mx-4">PATHFINDER AI SENSEI</span>
         <span class="text-ember font-bold mx-2">&bull;</span>
       </div>
     </div>
@@ -582,228 +611,197 @@
 
   <main>
     <!-- ===================================================================
-         3. SELECTED WORK — BENTO GRID
+         3. SELECTED WORK — 3 PROJECTS ONLY (KAMUPUS FULL VIDEO + 2 CARDS)
          =================================================================== -->
-    <section id="work" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 reveal-up">
-        <div>
-          <p class="section-eyebrow text-ember mb-3">Selected Work</p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink leading-[1.12]">
-            Software built to solve real problems, not sit in a repo.
-          </h2>
-        </div>
-        <p class="text-muted text-sm sm:text-base max-w-md leading-relaxed">
-          Every build is engineered for fast load times on mobile networks, intuitive user journeys, and measurable results.
-        </p>
+    <section id="work" class="pt-16 sm:pt-24 pb-20 sm:pb-28">
+      <!-- Section Heading -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12 reveal-up">
+        <p class="section-eyebrow text-ember mb-3">Selected Work</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink leading-[1.12] max-w-3xl">
+          Software built to solve real problems, not sit in a repo.
+        </h2>
       </div>
 
-      <!-- Bento Grid: 1 Large Card (Kamupus), 1 Medium Card (Pathfinder AI), 1 Small Card (Etoile Dining) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+      <!-- 1. KAMUPUS — FULL BACKGROUND VIDEO SECTION -->
+      <div id="kamupus-video-section" class="kamupus-hero-video-section flex flex-col justify-between reveal-up">
+        <video
+          id="kamupus-bg-video"
+          src="kamupus-ad.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
 
-        <!-- BIG CARD: KAMUPUS (7 columns on desktop) -->
-        <article class="project-card lg:col-span-7 rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
-          <div>
-            <!-- Browser UI Screenshot Preview -->
-            <div class="relative bg-[#F2ECE3] border-b border-borderwarm p-5 sm:p-7 overflow-hidden">
-              <div class="project-shot-inner rounded-xl bg-white border border-borderwarm shadow-md overflow-hidden">
-                <!-- Window Bar -->
-                <div class="px-4 py-2.5 bg-[#FAF6F0] border-b border-borderwarm flex items-center justify-between">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-ember/70"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-borderwarm"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-borderwarm"></span>
-                  </div>
-                  <span class="font-mono text-[11px] text-muted">kamupus.app</span>
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-forest bg-forest/10 px-2 py-0.5 rounded">Flagship App</span>
-                </div>
-                <!-- Mockup Content -->
-                <div class="p-4 sm:p-5 space-y-4">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Campus Super-App</p>
-                      <h4 class="font-display font-bold text-base sm:text-lg text-ink">Everything students use daily, in one tab.</h4>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-forest text-white text-xs font-medium">5 Modules</span>
-                  </div>
-                  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                    <div class="p-2.5 rounded-lg bg-cream border border-borderwarm">
-                      <i data-lucide="shopping-bag" class="w-4 h-4 text-forest mb-1.5"></i>
-                      <p class="text-xs font-semibold text-ink">Market</p>
-                      <p class="text-[10px] text-muted">Student P2P</p>
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-cream border border-borderwarm">
-                      <i data-lucide="file-text" class="w-4 h-4 text-ember mb-1.5"></i>
-                      <p class="text-xs font-semibold text-ink">Past Qs</p>
-                      <p class="text-[10px] text-muted">Exam Archive</p>
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-cream border border-borderwarm">
-                      <i data-lucide="eye-off" class="w-4 h-4 text-forest mb-1.5"></i>
-                      <p class="text-xs font-semibold text-ink">Anon Gist</p>
-                      <p class="text-[10px] text-muted">Campus Feed</p>
-                    </div>
-                    <div class="p-2.5 rounded-lg bg-cream border border-borderwarm">
-                      <i data-lucide="bookmark" class="w-4 h-4 text-ember mb-1.5"></i>
-                      <p class="text-xs font-semibold text-ink">Kips</p>
-                      <p class="text-[10px] text-muted">Saved Notes</p>
-                    </div>
-                    <div class="col-span-2 sm:col-span-1 p-2.5 rounded-lg bg-cream border border-borderwarm">
-                      <i data-lucide="message-square" class="w-4 h-4 text-forest mb-1.5"></i>
-                      <p class="text-xs font-semibold text-ink">Chat</p>
-                      <p class="text-[10px] text-muted">Direct DMs</p>
-                    </div>
-                  </div>
-                </div>
+        <!-- Subtle Dark Overlay for Readability -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45 pointer-events-none"></div>
+
+        <!-- Top Controls: Play/Pause + Sound On/Off Top-Right -->
+        <div class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 flex items-center justify-end gap-2.5">
+          <button
+            id="kamupus-play-btn"
+            type="button"
+            aria-label="Play or pause Kamupus background video"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition-colors"
+          >
+            <span id="kamupus-play-icon-wrap" class="inline-flex">
+              <i data-lucide="pause" class="w-3.5 h-3.5 text-ember"></i>
+            </span>
+            <span id="kamupus-play-label">Pause</span>
+          </button>
+
+          <button
+            id="kamupus-sound-btn"
+            type="button"
+            aria-label="Toggle Kamupus background video sound"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition-colors"
+          >
+            <span id="kamupus-sound-icon-wrap" class="inline-flex">
+              <i data-lucide="volume-x" class="w-3.5 h-3.5 text-ember"></i>
+            </span>
+            <span id="kamupus-sound-label">Sound Off</span>
+          </button>
+        </div>
+
+        <!-- Bottom Overlay: MAIN FLAGSHIP APP + Kamupus Logo/Name + View Live Button -->
+        <div class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 pt-24">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-white/90 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full mb-4">
+              <span class="w-2 h-2 rounded-full bg-ember"></span>
+              MAIN FLAGSHIP APP
+            </span>
+
+            <div class="flex items-center gap-3.5 mb-6">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-forest border border-white/20 flex items-center justify-center font-display font-extrabold text-white text-xl sm:text-2xl shadow-lg shrink-0">
+                K<span class="text-ember">.</span>
               </div>
+              <h3 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-none">
+                Kamupus
+              </h3>
             </div>
 
-            <!-- Card Copy -->
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center justify-between gap-4 mb-3">
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">Kamupus</h3>
-                <span class="text-xs font-semibold uppercase tracking-wider text-forest bg-forest/10 px-3 py-1 rounded-full">
-                  Full-Stack Web App
-                </span>
-              </div>
-
-              <div class="space-y-2.5 text-sm sm:text-base mt-4">
-                <p class="text-muted">
-                  <strong class="text-ink font-semibold">Problem:</strong> University students juggle fragmented WhatsApp groups to buy items, find past questions, and stay updated.
-                </p>
-                <p class="text-muted">
-                  <strong class="text-ink font-semibold">What I built:</strong> An all-in-one campus web app combining Market, Past Questions, Anonymous Gist, Kips, and real-time Chat.
-                </p>
-                <p class="text-muted">
-                  <strong class="text-ink font-semibold">Result:</strong> Unified five daily student workflows into one fast, mobile-first platform built for low-data browsing.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
             <button
               type="button"
-              data-project="kamupus"
-              class="open-project-modal inline-flex items-center gap-2 font-display font-bold text-sm text-forest hover:text-ember transition-colors"
+              data-preview-url="https://kamupus.com"
+              data-preview-title="Kamupus"
+              class="open-portfolio-preview inline-flex items-center gap-2.5 bg-ember hover:bg-[#e54500] text-white font-display font-bold text-sm sm:text-base px-6 sm:px-7 py-3.5 rounded-full shadow-lg transition-transform active:scale-95"
             >
               <span>View Live</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 project-arrow"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </button>
           </div>
-        </article>
+        </div>
+      </div>
 
-        <!-- RIGHT COLUMN STACK: MEDIUM CARD (PATHFINDER AI) + SMALL CARD (ETOILE DINING) -->
-        <div class="lg:col-span-5 flex flex-col gap-6 sm:gap-8">
+      <!-- 2. OTHER PROJECTS — BROWSER FRAME CARDS (ETOILE DINING & PATHFINDER AI SENSEI) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
 
-          <!-- MEDIUM CARD: PATHFINDER AI (INTERSWITCH HACKATHON) -->
-          <article class="project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
-            <div>
-              <div class="relative bg-[#F2ECE3] border-b border-borderwarm p-5 overflow-hidden">
-                <div class="project-shot-inner rounded-xl bg-white border border-borderwarm shadow-sm overflow-hidden">
-                  <div class="px-3.5 py-2 bg-[#FAF6F0] border-b border-borderwarm flex items-center justify-between">
-                    <span class="font-mono text-[11px] text-muted">pathfinder-ai.app</span>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-ember">Interswitch Hackathon</span>
-                  </div>
-                  <div class="p-4">
-                    <div class="flex items-center justify-between mb-3">
-                      <span class="text-xs font-semibold text-ink">AI Career & Skill Roadmap</span>
-                      <span class="text-[10px] font-semibold text-forest bg-forest/10 px-2 py-0.5 rounded-full">Hackathon Build</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                      <div class="p-2 rounded bg-cream border border-borderwarm">
-                        <p class="text-[10px] text-muted">Skill Match</p>
-                        <p class="font-display font-bold text-sm text-forest">94%</p>
-                      </div>
-                      <div class="p-2 rounded bg-cream border border-borderwarm">
-                        <p class="text-[10px] text-muted">Roadmap</p>
-                        <p class="font-display font-bold text-sm text-ink">4 Stages</p>
-                      </div>
-                      <div class="p-2 rounded bg-cream border border-borderwarm">
-                        <p class="text-[10px] text-muted">AI Mentor</p>
-                        <p class="font-display font-bold text-sm text-ember">Live</p>
-                      </div>
-                    </div>
-                  </div>
+          <!-- CARD B: ETOILE DINING -->
+          <article class="browser-project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
+            <div
+              role="button"
+              tabindex="0"
+              aria-label="Preview Etoile Dining live"
+              data-preview-url="https://tr90475cy-droid.github.io/Etoile-Dinning"
+              data-preview-title="Etoile Dining"
+              class="open-portfolio-preview cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+            >
+              <!-- Browser Frame Top Bar -->
+              <div class="px-4 py-3 bg-[#F2ECE3] border-b border-borderwarm flex items-center gap-3">
+                <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span class="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#27C93F]"></span>
+                </div>
+                <div class="flex-1 min-w-0 bg-white border border-borderwarm rounded-md px-3 py-1 font-mono text-[11px] text-muted truncate">
+                  tr90475cy-droid.github.io/Etoile-Dinning
                 </div>
               </div>
 
-              <div class="p-6">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Pathfinder AI</h3>
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-forest bg-forest/10 px-2.5 py-1 rounded-full">
-                    Interswitch Hackathon
-                  </span>
-                </div>
-
-                <div class="space-y-2 text-sm">
-                  <p class="text-muted">
-                    <strong class="text-ink font-semibold">Problem:</strong> Students and young builders struggle to turn vague career goals into clear, actionable learning paths.
-                  </p>
-                  <p class="text-muted">
-                    <strong class="text-ink font-semibold">What I built:</strong> An AI-powered guidance web app built for the Interswitch Hackathon that generates personalized skill roadmaps and next steps.
-                  </p>
-                  <p class="text-muted">
-                    <strong class="text-ink font-semibold">Result:</strong> Shipped a working, responsive hackathon prototype under tight deadlines with fast AI inference and clean UX.
-                  </p>
-                </div>
+              <!-- Real Landing Page Screenshot -->
+              <div class="relative w-full aspect-[16/10] bg-forest overflow-hidden border-b border-borderwarm">
+                <img
+                  src="etoile-landing.jpg"
+                  alt="Etoile Dining real landing page preview"
+                  loading="lazy"
+                  class="browser-landing-img w-full h-full object-cover object-top"
+                />
               </div>
             </div>
 
-            <div class="px-6 pb-6">
+            <!-- Compact Details Under Picture -->
+            <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="min-w-0">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Etoile Dining</h3>
+                <p class="text-sm text-muted mt-1">
+                  Fine-dining restaurant website with curated menu showcase and table reservations.
+                </p>
+              </div>
+
               <button
                 type="button"
-                data-project="pathfinder"
-                class="open-project-modal inline-flex items-center gap-2 font-display font-bold text-sm text-forest hover:text-ember transition-colors"
+                data-preview-url="https://tr90475cy-droid.github.io/Etoile-Dinning"
+                data-preview-title="Etoile Dining"
+                class="open-portfolio-preview inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shrink-0 transition-colors"
               >
                 <span>View Live</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 project-arrow"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-ember"></i>
               </button>
             </div>
           </article>
 
-          <!-- SMALL CARD: ETOILE DINING -->
-          <article class="project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
-            <div>
-              <div class="relative bg-[#F2ECE3] border-b border-borderwarm p-4 overflow-hidden">
-                <div class="project-shot-inner rounded-xl bg-forest text-white p-4 shadow-sm">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="font-mono text-[10px] text-white/70">etoiledining.com</span>
-                    <span class="w-2 h-2 rounded-full bg-ember"></span>
-                  </div>
-                  <p class="font-display font-bold text-base">Etoile Dining</p>
-                  <p class="text-xs text-white/80 mt-0.5">Curated Menu &bull; Instant Table Booking</p>
+          <!-- CARD C: PATHFINDER AI SENSEI -->
+          <article class="browser-project-card rounded-2xl overflow-hidden flex flex-col justify-between reveal-up">
+            <div
+              role="button"
+              tabindex="0"
+              aria-label="Preview Pathfinder AI Sensei live"
+              data-preview-url="https://stellular-khapse-54a376.netlify.app"
+              data-preview-title="Pathfinder AI Sensei"
+              class="open-portfolio-preview cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+            >
+              <!-- Browser Frame Top Bar -->
+              <div class="px-4 py-3 bg-[#F2ECE3] border-b border-borderwarm flex items-center gap-3">
+                <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span class="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#27C93F]"></span>
+                </div>
+                <div class="flex-1 min-w-0 bg-white border border-borderwarm rounded-md px-3 py-1 font-mono text-[11px] text-muted truncate">
+                  stellular-khapse-.netlify.app
                 </div>
               </div>
 
-              <div class="p-6">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <h3 class="font-display font-bold text-xl text-ink">Etoile Dining</h3>
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-muted border border-borderwarm px-2.5 py-0.5 rounded-full">
-                    Hospitality Site
-                  </span>
-                </div>
-
-                <div class="space-y-1.5 text-sm">
-                  <p class="text-muted">
-                    <strong class="text-ink font-semibold">Problem:</strong> Diners couldn't browse updated menus or reserve tables smoothly on mobile.
-                  </p>
-                  <p class="text-muted">
-                    <strong class="text-ink font-semibold">What I built:</strong> A high-converting restaurant website with digital menu showcase and instant reservation flow.
-                  </p>
-                  <p class="text-muted">
-                    <strong class="text-ink font-semibold">Result:</strong> Elevated brand credibility and streamlined direct table inquiries from mobile visitors.
-                  </p>
-                </div>
+              <!-- Real Landing Page Screenshot -->
+              <div class="relative w-full aspect-[16/10] bg-ink overflow-hidden border-b border-borderwarm">
+                <img
+                  src="image.png"
+                  alt="Pathfinder AI Sensei real landing page preview"
+                  loading="lazy"
+                  class="browser-landing-img w-full h-full object-cover object-top"
+                />
               </div>
             </div>
 
-            <div class="px-6 pb-6">
+            <!-- Compact Details Under Picture -->
+            <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="min-w-0">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Pathfinder AI Sensei</h3>
+                <p class="text-sm text-muted mt-1">
+                  AI-powered career mentor and skill roadmap builder built for the Interswitch Hackathon.
+                </p>
+              </div>
+
               <button
                 type="button"
-                data-project="etoile"
-                class="open-project-modal inline-flex items-center gap-2 font-display font-bold text-sm text-forest hover:text-ember transition-colors"
+                data-preview-url="https://stellular-khapse-54a376.netlify.app"
+                data-preview-title="Pathfinder AI Sensei"
+                class="open-portfolio-preview inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-dark text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shrink-0 transition-colors"
               >
                 <span>View Live</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 project-arrow"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-ember"></i>
               </button>
             </div>
           </article>
@@ -825,7 +823,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Service 1 -->
           <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
@@ -842,7 +839,6 @@
             </div>
           </div>
 
-          <!-- Service 2 -->
           <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
@@ -859,7 +855,6 @@
             </div>
           </div>
 
-          <!-- Service 3 -->
           <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
@@ -876,7 +871,6 @@
             </div>
           </div>
 
-          <!-- Service 4 -->
           <div class="bg-white border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-forest/40 transition-colors reveal-up">
             <div>
               <div class="w-11 h-11 rounded-xl bg-cream border border-borderwarm flex items-center justify-center text-forest mb-6">
@@ -894,7 +888,6 @@
           </div>
         </div>
 
-        <!-- Consulting Banner for Student Startups -->
         <div class="mt-6 bg-cream border border-borderwarm rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal-up">
           <div class="flex items-start gap-4">
             <div class="w-11 h-11 rounded-xl bg-forest text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -932,9 +925,7 @@
         </h2>
       </div>
 
-      <!-- 3 Value Columns -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-10">
-        <!-- Column 1 -->
         <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up">
           <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-5">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -947,7 +938,6 @@
           </p>
         </div>
 
-        <!-- Column 2 -->
         <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up">
           <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-5">
             <i data-lucide="smartphone" class="w-5 h-5"></i>
@@ -960,7 +950,6 @@
           </p>
         </div>
 
-        <!-- Column 3 -->
         <div class="bg-white border border-borderwarm rounded-2xl p-7 reveal-up">
           <div class="w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center mb-5">
             <i data-lucide="file-check" class="w-5 h-5"></i>
@@ -974,7 +963,6 @@
         </div>
       </div>
 
-      <!-- Testimonial Card -->
       <div class="bg-white border border-borderwarm rounded-2xl p-7 sm:p-10 reveal-up">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-4 max-w-3xl">
@@ -1010,11 +998,9 @@
         </div>
 
         <div class="relative">
-          <!-- Horizontal Connecting Line on Desktop -->
           <div class="hidden lg:block absolute top-8 left-8 right-8 h-px bg-borderwarm" aria-hidden="true"></div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            <!-- Step 01 -->
             <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
               <div class="w-12 h-12 rounded-full bg-forest text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 01
@@ -1025,7 +1011,6 @@
               </p>
             </div>
 
-            <!-- Step 02 -->
             <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
               <div class="w-12 h-12 rounded-full bg-forest text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 02
@@ -1036,7 +1021,6 @@
               </p>
             </div>
 
-            <!-- Step 03 -->
             <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
               <div class="w-12 h-12 rounded-full bg-forest text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 03
@@ -1047,7 +1031,6 @@
               </p>
             </div>
 
-            <!-- Step 04 -->
             <div class="relative bg-white border border-borderwarm rounded-2xl p-6 reveal-up">
               <div class="w-12 h-12 rounded-full bg-ember text-white font-display font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cream">
                 04
@@ -1092,7 +1075,6 @@
     <div class="max-w-6xl mx-auto bg-forest text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
 
-        <!-- Left Column: Big Headline + CTA + Direct Social Channels -->
         <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
           <div>
             <p class="section-eyebrow text-ember mb-4">Start a Conversation</p>
@@ -1114,7 +1096,6 @@
             </div>
           </div>
 
-          <!-- Direct Contact Links: Email, WhatsApp, X, LinkedIn -->
           <div class="pt-6 border-t border-white/15">
             <p class="section-eyebrow text-white/60 mb-4">Direct Channels</p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1156,7 +1137,6 @@
           </div>
         </div>
 
-        <!-- Right Column: Project Inquiry Form -->
         <div class="lg:col-span-6">
           <form
             id="project-form"
@@ -1230,14 +1210,23 @@
               <i data-lucide="send" class="w-4 h-4 text-ember"></i>
             </button>
 
-            <p id="form-feedback" class="hidden text-xs font-medium text-forest bg-forest/10 rounded-lg p-3 text-center">
-              Brief received. Bright will review your scope and reach out shortly.
-            </p>
+            <div id="form-feedback" class="hidden text-xs font-medium text-forest bg-forest/10 rounded-lg p-3.5 space-y-2">
+              <p id="form-feedback-text"></p>
+              <a
+                id="whatsapp-send-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-bold underline text-forest hover:text-ember"
+              >
+                <span>Continue to WhatsApp Brief</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
           </form>
         </div>
       </div>
 
-      <!-- Bottom Copyright Bar -->
       <div class="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
         <p class="font-display font-bold text-white text-base">
           Bright<span class="text-ember">.</span>
@@ -1248,332 +1237,431 @@
   </footer>
 
   <!-- =====================================================================
-       LIVE PROJECT PREVIEW MODAL (TRIGGERED BY "VIEW LIVE ->")
+       FULL-SCREEN IN-PORTFOLIO LIVE PREVIEW OVERLAY (STICKY TOP BAR)
        ===================================================================== -->
   <div
-    id="project-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+    id="portfolio-preview-modal"
+    class="portfolio-preview-overlay hidden"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="modal-title"
+    aria-labelledby="preview-modal-title"
   >
-    <div class="bg-white border border-borderwarm rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+    <!-- STICKY TOP BAR THAT ALWAYS STAYS VISIBLE -->
+    <div class="portfolio-preview-topbar px-3 sm:px-6 flex items-center justify-between gap-2">
+      <!-- LEFT: Big "← Back to Portfolio" button -->
       <button
-        id="close-project-modal"
+        id="preview-back-btn"
         type="button"
-        aria-label="Close modal"
-        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream border border-borderwarm flex items-center justify-center text-ink hover:text-ember"
+        class="inline-flex items-center gap-1.5 sm:gap-2 bg-forest hover:bg-forest-dark text-white font-display font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-full shadow-sm transition-colors shrink-0"
       >
-        <i data-lucide="x" class="w-4 h-4"></i>
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Portfolio</span>
       </button>
 
-      <span id="modal-tag" class="section-eyebrow text-ember block mb-2">Case Study</span>
-      <h3 id="modal-title" class="font-display font-bold text-2xl text-ink mb-3">Project Title</h3>
-      <p id="modal-summary" class="text-sm sm:text-base text-muted leading-relaxed mb-5"></p>
-
-      <div class="bg-cream border border-borderwarm rounded-xl p-4 mb-6">
-        <p class="text-xs font-semibold uppercase tracking-wider text-ink mb-2">Key Highlights</p>
-        <ul id="modal-highlights" class="space-y-1.5 text-sm text-muted"></ul>
+      <!-- CENTER: Project Name -->
+      <div class="min-w-0 px-2 text-center">
+        <h3 id="preview-modal-title" class="font-display font-bold text-sm sm:text-base text-ink truncate">
+          Project Preview
+        </h3>
       </div>
 
-      <div class="flex items-center justify-between gap-3">
+      <!-- RIGHT: "Open Full Site" + Close X button -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <a
-          href="#contact"
-          id="modal-hire-cta"
-          class="inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white text-sm font-display font-bold px-5 py-3 rounded-xl transition-colors"
+          id="preview-external-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white hover:bg-forest hover:text-white text-ink border border-borderwarm text-xs font-semibold transition-colors"
         >
-          <span>Build Something Similar</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 text-ember"></i>
+          <span class="hidden sm:inline">Open Full Site</span>
+          <span class="sm:hidden">Full Site</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-ember"></i>
         </a>
+
         <button
+          id="preview-close-x-btn"
           type="button"
-          id="modal-done-btn"
-          class="text-sm font-medium text-muted hover:text-ink px-3 py-2"
+          aria-label="Close preview"
+          class="w-9 h-9 rounded-full bg-white hover:bg-ember hover:text-white text-ink border border-borderwarm inline-flex items-center justify-center transition-colors"
         >
-          Close
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+    </div>
+
+    <!-- IFRAME CONTAINER (100% WIDTH, 85VH DESKTOP / 100% MOBILE, NO OVERFLOW) -->
+    <div class="portfolio-preview-iframe-wrap">
+      <div
+        id="preview-fallback-banner"
+        class="hidden max-w-xl mx-auto mb-3 bg-cream border border-borderwarm text-ink rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+      >
+        <span>If the site prevents embedded previews, open it directly in a new tab:</span>
+        <a
+          id="preview-fallback-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 bg-forest text-white font-semibold px-3.5 py-1.5 rounded-full shrink-0"
+        >
+          <span>Launch Site</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-ember"></i>
+        </a>
+      </div>
+      <iframe
+        id="portfolio-preview-iframe"
+        src="about:blank"
+        title="Live project preview inside portfolio"
+        class="portfolio-preview-iframe"
+        allow="fullscreen; clipboard-write"
+      ></iframe>
     </div>
   </div>
 
   <script>
-  // Initialize Lucide line icons
-  lucide.createIcons();
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+    refreshIcons();
 
-  // Set current year
-  const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
 
-  // =========================================================================
-  // 1. 3-LAYER HERO PARALLAX (SCROLL + MOUSE + TOUCH DRAG + GYROSCOPE TILT)
-  // =========================================================================
-  const heroSection = document.getElementById('hero-poster');
-  const layer1 = document.getElementById('hero-layer-1'); // Back (Slowest)
-  const layer2 = document.getElementById('hero-layer-2'); // Middle (Medium)
-  const layer3 = document.getElementById('hero-layer-3'); // Front (Fastest + Slight Tilt)
+    // =========================================================================
+    // 1. 3-LAYER HERO PARALLAX
+    // =========================================================================
+    const heroSection = document.getElementById('hero-poster');
+    const layer1 = document.getElementById('hero-layer-1');
+    const layer2 = document.getElementById('hero-layer-2');
+    const layer3 = document.getElementById('hero-layer-3');
 
-  const parallaxState = {
-    targetX: 0,
-    targetY: 0,
-    currentX: 0,
-    currentY: 0,
-    scrollY: 0,
-  };
+    const parallaxState = {
+      targetX: 0,
+      targetY: 0,
+      currentX: 0,
+      currentY: 0,
+      scrollY: 0,
+    };
 
-  function clamp(val, min, max) {
-    return Math.min(Math.max(val, min), max);
-  }
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
 
-  // Desktop Mouse Parallax:
-  // Moving mouse left -> targetX < 0 -> Layer 3 shifts left (-), Layer 1 shifts right (+)
-  window.addEventListener('mousemove', (e) => {
-    const normX = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
-    const normY = (e.clientY / window.innerHeight - 0.5) * 2; // -1 to 1
-    parallaxState.targetX = normX;
-    parallaxState.targetY = normY;
-  }, { passive: true });
+    window.addEventListener('mousemove', (e) => {
+      parallaxState.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+      parallaxState.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
 
-  // Mobile Touch Drag Parallax
-  let touchStartX = 0;
-  let touchStartY = 0;
-  if (heroSection) {
-    heroSection.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    if (heroSection) {
+      heroSection.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      heroSection.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) {
+          const dx = (e.touches[0].clientX - touchStartX) / (window.innerWidth * 0.45);
+          const dy = (e.touches[0].clientY - touchStartY) / (window.innerHeight * 0.45);
+          parallaxState.targetX = clamp(dx, -1, 1);
+          parallaxState.targetY = clamp(dy, -1, 1);
+        }
+      }, { passive: true });
+
+      heroSection.addEventListener('touchend', () => {
+        parallaxState.targetX = 0;
+        parallaxState.targetY = 0;
+      }, { passive: true });
+    }
+
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        parallaxState.targetX = clamp(e.gamma / 30, -1, 1);
+        parallaxState.targetY = clamp((e.beta - 45) / 30, -1, 1);
       }
     }, { passive: true });
 
-    heroSection.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 1) {
-        const dx = (e.touches[0].clientX - touchStartX) / (window.innerWidth * 0.45);
-        const dy = (e.touches[0].clientY - touchStartY) / (window.innerHeight * 0.45);
-        parallaxState.targetX = clamp(dx, -1, 1);
-        parallaxState.targetY = clamp(dy, -1, 1);
+    window.addEventListener('scroll', () => {
+      parallaxState.scrollY = window.scrollY;
+    }, { passive: true });
+
+    function animateParallax() {
+      parallaxState.currentX += (parallaxState.targetX - parallaxState.currentX) * 0.08;
+      parallaxState.currentY += (parallaxState.targetY - parallaxState.currentY) * 0.08;
+
+      const x = parallaxState.currentX;
+      const y = parallaxState.currentY;
+      const s = Math.min(parallaxState.scrollY, window.innerHeight * 1.2);
+
+      if (layer1) {
+        layer1.style.transform = `translate3d(${(-x * 16).toFixed(2)}px, ${(-y * 10 + s * 0.14).toFixed(2)}px, 0)`;
       }
-    }, { passive: true });
+      if (layer2) {
+        layer2.style.transform = `translate3d(${(x * 12).toFixed(2)}px, ${(y * 10 + s * 0.28).toFixed(2)}px, 0)`;
+      }
+      if (layer3) {
+        layer3.style.transform = `perspective(900px) translate3d(${(x * 28).toFixed(2)}px, ${(y * 16 + s * 0.44).toFixed(2)}px, 0) rotateY(${(x * 3.5).toFixed(2)}deg) rotateX(${(-y * 2.5).toFixed(2)}deg)`;
+      }
 
-    heroSection.addEventListener('touchend', () => {
-      parallaxState.targetX = 0;
-      parallaxState.targetY = 0;
-    }, { passive: true });
-  }
-
-  // Mobile Gyroscope Tilt Parallax
-  window.addEventListener('deviceorientation', (e) => {
-    if (e.gamma !== null && e.beta !== null) {
-      const normX = clamp(e.gamma / 30, -1, 1);
-      const normY = clamp((e.beta - 45) / 30, -1, 1);
-      parallaxState.targetX = normX;
-      parallaxState.targetY = normY;
+      requestAnimationFrame(animateParallax);
     }
-  }, { passive: true });
-
-  // Scroll Parallax Tracking
-  window.addEventListener('scroll', () => {
-    parallaxState.scrollY = window.scrollY;
-  }, { passive: true });
-
-  // Smooth 60fps Animation Loop
-  function animateParallax() {
-    parallaxState.currentX += (parallaxState.targetX - parallaxState.currentX) * 0.08;
-    parallaxState.currentY += (parallaxState.targetY - parallaxState.currentY) * 0.08;
-
-    const x = parallaxState.currentX;
-    const y = parallaxState.currentY;
-    const s = Math.min(parallaxState.scrollY, window.innerHeight * 1.2);
-
-    if (layer1) {
-      // Layer 1 (Back - Slowest, opposite horizontal direction for 3D depth)
-      const l1X = -x * 16;
-      const l1Y = -y * 10 + s * 0.14;
-      layer1.style.transform = `translate3d(${l1X.toFixed(2)}px, ${l1Y.toFixed(2)}px, 0)`;
-    }
-
-    if (layer2) {
-      // Layer 2 (Middle - Medium speed)
-      const l2X = x * 12;
-      const l2Y = y * 10 + s * 0.28;
-      layer2.style.transform = `translate3d(${l2X.toFixed(2)}px, ${l2Y.toFixed(2)}px, 0)`;
-    }
-
-    if (layer3) {
-      // Layer 3 (Front - Fastest + subtle 3D tilt)
-      const l3X = x * 28;
-      const l3Y = y * 16 + s * 0.44;
-      const tiltY = x * 3.5;
-      const tiltX = -y * 2.5;
-      layer3.style.transform = `perspective(900px) translate3d(${l3X.toFixed(2)}px, ${l3Y.toFixed(2)}px, 0) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
-    }
-
     requestAnimationFrame(animateParallax);
-  }
-  requestAnimationFrame(animateParallax);
 
-  // =========================================================================
-  // 2. STICKY NAVBAR BLUR & SHADOW ON SCROLL
-  // =========================================================================
-  const navbar = document.getElementById('site-navbar');
-  function updateNavbar() {
-    if (!navbar) return;
-    if (window.scrollY > 36) {
-      navbar.classList.add('is-scrolled');
-    } else {
-      navbar.classList.remove('is-scrolled');
+    // =========================================================================
+    // 2. STICKY NAVBAR, SCROLL REVEAL & MAGNETIC BUTTONS
+    // =========================================================================
+    const navbar = document.getElementById('site-navbar');
+    function updateNavbar() {
+      if (!navbar) return;
+      if (window.scrollY > 36) navbar.classList.add('is-scrolled');
+      else navbar.classList.remove('is-scrolled');
     }
-  }
-  window.addEventListener('scroll', updateNavbar, { passive: true });
-  updateNavbar();
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar();
 
-  // =========================================================================
-  // 3. SCROLL REVEAL (FADE UP)
-  // =========================================================================
-  const revealElements = document.querySelectorAll('.reveal-up');
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
+    const revealElements = document.querySelectorAll('.reveal-up');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = e.clientX - rect.left - rect.width / 2;
+        const relY = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${(relX * 0.22).toFixed(1)}px, ${(relY * 0.22).toFixed(1)}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // =========================================================================
+    // 3. KAMUPUS FULL BACKGROUND VIDEO CONTROLS (AUTOPLAY + SOUND + PLAY/PAUSE)
+    // =========================================================================
+    const kamupusVideo = document.getElementById('kamupus-bg-video');
+    const kamupusPlayBtn = document.getElementById('kamupus-play-btn');
+    const kamupusPlayIconWrap = document.getElementById('kamupus-play-icon-wrap');
+    const kamupusPlayLabel = document.getElementById('kamupus-play-label');
+    const kamupusSoundBtn = document.getElementById('kamupus-sound-btn');
+    const kamupusSoundIconWrap = document.getElementById('kamupus-sound-icon-wrap');
+    const kamupusSoundLabel = document.getElementById('kamupus-sound-label');
+    let userPausedKamupus = false;
+
+    function ensureKamupusAutoplay() {
+      if (!kamupusVideo || userPausedKamupus) return;
+      kamupusVideo.playsInline = true;
+      kamupusVideo.play().catch(() => {});
+    }
+
+    if (kamupusVideo) {
+      kamupusVideo.muted = true;
+      ensureKamupusAutoplay();
+
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !userPausedKamupus) {
+              ensureKamupusAutoplay();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      videoObserver.observe(kamupusVideo);
+
+      document.addEventListener('touchstart', ensureKamupusAutoplay, { once: true, passive: true });
+    }
+
+    if (kamupusPlayBtn && kamupusVideo && kamupusPlayIconWrap && kamupusPlayLabel) {
+      kamupusPlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (kamupusVideo.paused) {
+          userPausedKamupus = false;
+          kamupusVideo.play().catch(() => {});
+          kamupusPlayLabel.textContent = 'Pause';
+          kamupusPlayIconWrap.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5 text-ember"></i>';
+        } else {
+          userPausedKamupus = true;
+          kamupusVideo.pause();
+          kamupusPlayLabel.textContent = 'Play';
+          kamupusPlayIconWrap.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5 text-ember"></i>';
+        }
+        refreshIcons();
+      });
+    }
+
+    if (kamupusSoundBtn && kamupusVideo && kamupusSoundIconWrap && kamupusSoundLabel) {
+      kamupusSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        kamupusVideo.muted = !kamupusVideo.muted;
+        if (kamupusVideo.muted) {
+          kamupusSoundLabel.textContent = 'Sound Off';
+          kamupusSoundIconWrap.innerHTML = '<i data-lucide="volume-x" class="w-3.5 h-3.5 text-ember"></i>';
+        } else {
+          if (kamupusVideo.paused) {
+            userPausedKamupus = false;
+            kamupusVideo.play().catch(() => {});
+            if (kamupusPlayLabel && kamupusPlayIconWrap) {
+              kamupusPlayLabel.textContent = 'Pause';
+              kamupusPlayIconWrap.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5 text-ember"></i>';
+            }
+          }
+          kamupusSoundLabel.textContent = 'Sound On';
+          kamupusSoundIconWrap.innerHTML = '<i data-lucide="volume-2" class="w-3.5 h-3.5 text-ember"></i>';
+        }
+        refreshIcons();
+      });
+    }
+
+    // =========================================================================
+    // 4. FULL-SCREEN IN-PORTFOLIO PREVIEW MODAL (ALWAYS RETURNS TO EXACT SCROLL)
+    // =========================================================================
+    const previewModal = document.getElementById('portfolio-preview-modal');
+    const previewIframe = document.getElementById('portfolio-preview-iframe');
+    const previewTitle = document.getElementById('preview-modal-title');
+    const previewExternalLink = document.getElementById('preview-external-link');
+    const previewFallbackBanner = document.getElementById('preview-fallback-banner');
+    const previewFallbackLink = document.getElementById('preview-fallback-link');
+    const previewBackBtn = document.getElementById('preview-back-btn');
+    const previewCloseXBtn = document.getElementById('preview-close-x-btn');
+    let savedScrollPosition = 0;
+    let fallbackTimer = null;
+
+    function openPortfolioPreview(url, title) {
+      if (!previewModal || !previewIframe) return;
+      savedScrollPosition = window.scrollY || window.pageYOffset || 0;
+
+      if (previewTitle) previewTitle.textContent = title || 'Project Preview';
+      if (previewExternalLink) previewExternalLink.setAttribute('href', url);
+      if (previewFallbackLink) previewFallbackLink.setAttribute('href', url);
+      if (previewFallbackBanner) previewFallbackBanner.classList.add('hidden');
+
+      previewIframe.src = url;
+      previewModal.classList.remove('hidden');
+      previewModal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+
+      clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(() => {
+        if (previewFallbackBanner && !previewModal.classList.contains('hidden')) {
+          previewFallbackBanner.classList.remove('hidden');
+          refreshIcons();
+        }
+      }, 3500);
+
+      refreshIcons();
+    }
+
+    function closePortfolioPreview() {
+      if (!previewModal || !previewIframe) return;
+      clearTimeout(fallbackTimer);
+      previewModal.classList.add('hidden');
+      previewIframe.src = 'about:blank';
+      document.body.style.overflow = '';
+
+      const htmlEl = document.documentElement;
+      htmlEl.classList.remove('scroll-smooth');
+      window.scrollTo(0, savedScrollPosition);
+      requestAnimationFrame(() => {
+        htmlEl.classList.add('scroll-smooth');
+      });
+    }
+
+    document.querySelectorAll('.open-portfolio-preview').forEach((trigger) => {
+      const handleOpen = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const url = trigger.getAttribute('data-preview-url');
+        const title = trigger.getAttribute('data-preview-title');
+        if (url) {
+          openPortfolioPreview(url, title);
+        }
+      };
+
+      trigger.addEventListener('click', handleOpen);
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleOpen(e);
         }
       });
-    },
-    { threshold: 0.12 }
-  );
-  revealElements.forEach((el) => revealObserver.observe(el));
-
-  // =========================================================================
-  // 4. MAGNETIC BUTTON EFFECT
-  // =========================================================================
-  document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const relX = e.clientX - rect.left - rect.width / 2;
-      const relY = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${(relX * 0.22).toFixed(1)}px, ${(relY * 0.22).toFixed(1)}px)`;
     });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = 'translate(0px, 0px)';
-    });
-  });
 
-  // =========================================================================
-  // 5. PROJECT CASE STUDY MODAL & WHATSAPP PROJECT BRIEF SUBMISSION
-  // =========================================================================
-  const projectDetailsData = {
-    kamupus: {
-      tag: 'Campus Super-App',
-      title: 'Kamupus — All-in-One Student Platform',
-      summary:
-        'Designed and engineered to replace scattered campus group chats with a unified, fast web application covering commerce, academics, and student social life.',
-      highlights: [
-        'Student-to-student Market for textbooks, gadgets, and hostel essentials',
-        'Searchable Past Questions repository organized by course and level',
-        'Anonymous Gist feed, Kips saved notes, and real-time direct Chat',
-      ],
-    },
-    pathfinder: {
-      tag: 'Interswitch Hackathon Build',
-      title: 'Pathfinder AI — Personalized Career & Skill Guidance',
-      summary:
-        'Built for the Interswitch Hackathon competition to help students and emerging professionals map out clear, structured learning roadmaps tailored to their goals.',
-      highlights: [
-        'AI-generated step-by-step skill roadmaps and milestone tracking',
-        'Clean, responsive interface engineered for fast performance under hackathon constraints',
-        'Actionable career recommendations connecting current skills to industry roles',
-      ],
-    },
-    etoile: {
-      tag: 'Hospitality Website',
-      title: 'Etoile Dining — Restaurant & Reservation Experience',
-      summary:
-        'A clean, editorial hospitality website built to showcase seasonal menus and convert mobile visitors into confirmed table reservations.',
-      highlights: [
-        'Mobile-first digital menu with fast image loading on cellular data',
-        'Frictionless table reservation request flow',
-        'Editorial typography and warm visual presentation matching brand identity',
-      ],
-    },
-  };
+    if (previewBackBtn) {
+      previewBackBtn.addEventListener('click', closePortfolioPreview);
+    }
 
-  const projectModal = document.getElementById('project-modal');
-  const modalTag = document.getElementById('modal-tag');
-  const modalTitle = document.getElementById('modal-title');
-  const modalSummary = document.getElementById('modal-summary');
-  const modalHighlights = document.getElementById('modal-highlights');
+    if (previewCloseXBtn) {
+      previewCloseXBtn.addEventListener('click', closePortfolioPreview);
+    }
 
-  document.querySelectorAll('.open-project-modal').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-project');
-      const data = projectDetailsData[key];
-      if (!data || !projectModal) return;
-
-      modalTag.textContent = data.tag;
-      modalTitle.textContent = data.title;
-      modalSummary.textContent = data.summary;
-      modalHighlights.innerHTML = data.highlights
-        .map((item) => `<li class="flex items-start gap-2"><span class="text-ember font-bold">&bull;</span><span>${item}</span></li>`)
-        .join('');
-
-      projectModal.classList.remove('hidden');
-      projectModal.classList.add('flex');
-    });
-  });
-
-  function closeProjectModal() {
-    if (!projectModal) return;
-    projectModal.classList.add('hidden');
-    projectModal.classList.remove('flex');
-  }
-
-  const closeModalBtn = document.getElementById('close-project-modal');
-  const doneModalBtn = document.getElementById('modal-done-btn');
-  const hireCtaBtn = document.getElementById('modal-hire-cta');
-
-  if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
-  if (doneModalBtn) doneModalBtn.addEventListener('click', closeProjectModal);
-  if (hireCtaBtn) hireCtaBtn.addEventListener('click', closeProjectModal);
-  if (projectModal) {
-    projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) closeProjectModal();
-    });
-  }
-
-  // Contact Form -> WhatsApp Project Brief
-  const projectForm = document.getElementById('project-form');
-  const formFeedback = document.getElementById('form-feedback');
-  const WHATSAPP_NUMBER = '2349047552401';
-
-  if (projectForm) {
-    projectForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById('client-name').value.trim();
-      const contact = document.getElementById('client-email').value.trim();
-      const projectType = document.getElementById('project-type').value;
-      const details = document.getElementById('project-details').value.trim();
-
-      const rawMessage =
-        `Hi Bright, I have a new project brief:\n\n` +
-        `*Name:* ${name}\n` +
-        `*Contact:* ${contact}\n` +
-        `*Project Type:* ${projectType}\n` +
-        `*Goals & Timeline:*\n${details}`;
-
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(rawMessage)}`;
-
-      if (formFeedback) {
-        formFeedback.textContent = 'Opening WhatsApp with your project brief ready to send...';
-        formFeedback.classList.remove('hidden');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && previewModal && !previewModal.classList.contains('hidden')) {
+        closePortfolioPreview();
       }
-
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      projectForm.reset();
     });
-  }
-</script>
 
+    // =========================================================================
+    // 5. CONTACT FORM -> WHATSAPP PROJECT BRIEF
+    // =========================================================================
+    const projectForm = document.getElementById('project-form');
+    const formFeedback = document.getElementById('form-feedback');
+    const formFeedbackText = document.getElementById('form-feedback-text');
+    const whatsappSendLink = document.getElementById('whatsapp-send-link');
+    const WHATSAPP_NUMBER = '2349047552401';
+
+    if (projectForm) {
+      projectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('client-name');
+        const emailInput = document.getElementById('client-email');
+        const typeInput = document.getElementById('project-type');
+        const detailsInput = document.getElementById('project-details');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const contact = emailInput ? emailInput.value.trim() : '';
+        const projectType = typeInput ? typeInput.value : 'Business Website';
+        const details = detailsInput ? detailsInput.value.trim() : '';
+
+        const rawMessage =
+          `Hi Bright, I have a new project brief:\n\n` +
+          `*Name:* ${name}\n` +
+          `*Contact:* ${contact}\n` +
+          `*Project Type:* ${projectType}\n` +
+          `*Goals & Timeline:*\n${details}`;
+
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(rawMessage)}`;
+
+        if (whatsappSendLink) {
+          whatsappSendLink.setAttribute('href', whatsappUrl);
+        }
+        if (formFeedbackText) {
+          formFeedbackText.textContent = 'Your brief is formatted and ready. Click below to send it directly on WhatsApp.';
+        }
+        if (formFeedback) {
+          formFeedback.classList.remove('hidden');
+        }
+        refreshIcons();
+        projectForm.reset();
+      });
+    }
+  </script>
 </body>
 </html>
